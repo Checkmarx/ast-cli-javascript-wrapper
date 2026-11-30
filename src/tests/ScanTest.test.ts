@@ -308,9 +308,12 @@ it.skip('ScanAsca with ignore file should filter one result', async () => {
     expect(parsed.scanDetails.length).toBe(5);
 });
 
+});
+
 // Severity threshold (--severity-threshold) is implemented in ast-cli (AST-193900/AST-195213) but not yet
 // in the bundled cx.exe for this wrapper's pinned CLI version. Unskip once checkmarx-ast-cli.version is
-// bumped to a release that includes it.
+// bumped to a release that includes it. Argument construction itself is covered, unskipped, by
+// SeverityThresholdArgsTest.test.ts, which does not depend on the bundled CLI version.
 describe.skip("Severity threshold", () => {
     const cxScanConfig = new BaseTest();
 
@@ -370,7 +373,5 @@ describe.skip("Severity threshold", () => {
         expect(cxCommandOutput.exitCode).toBe(0);
         expect(cxCommandOutput.payload).toBeDefined();
     });
-});
-
 });
 
