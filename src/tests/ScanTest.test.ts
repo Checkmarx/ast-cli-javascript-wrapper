@@ -308,7 +308,69 @@ it.skip('ScanAsca with ignore file should filter one result', async () => {
     expect(parsed.scanDetails.length).toBe(5);
 });
 
+// Severity threshold (--severity-threshold) is implemented in ast-cli (AST-193900/AST-195213) but not yet
+// in the bundled cx.exe for this wrapper's pinned CLI version. Unskip once checkmarx-ast-cli.version is
+// bumped to a release that includes it.
+describe.skip("Severity threshold", () => {
+    const cxScanConfig = new BaseTest();
 
+    it('ScanAsca with severity threshold filters results', async () => {
+        const wrapper = new CxWrapper(cxScanConfig);
+        const cxCommandOutput: CxCommandOutput = await wrapper.scanAsca(
+            "tsc/tests/data/python-vul-file.py",
+            false,
+            "",
+            "high"
+        );
+        expect(cxCommandOutput.exitCode).toBe(0);
+        expect(cxCommandOutput.payload).toBeDefined();
+    });
+
+    it('ScanOss with severity threshold filters results', async () => {
+        const wrapper = new CxWrapper(cxScanConfig);
+        const cxCommandOutput: CxCommandOutput = await wrapper.ossScanResults(
+            "tsc/tests/data/package.json",
+            "",
+            "high"
+        );
+        expect(cxCommandOutput.exitCode).toBe(0);
+        expect(cxCommandOutput.payload).toBeDefined();
+    });
+
+    it('ScanSecrets with severity threshold filters results', async () => {
+        const wrapper = new CxWrapper(cxScanConfig);
+        const cxCommandOutput: CxCommandOutput = await wrapper.secretsScanResults(
+            "src/tests/data/secret-exposed.txt",
+            "",
+            "high"
+        );
+        expect(cxCommandOutput.exitCode).toBe(0);
+        expect(cxCommandOutput.payload).toBeDefined();
+    });
+
+    it('ScanContainersRealtime with severity threshold filters results', async () => {
+        const wrapper = new CxWrapper(cxScanConfig);
+        const cxCommandOutput: CxCommandOutput = await wrapper.containersRealtimeScanResults(
+            "src/tests/data/Dockerfile",
+            "",
+            "high"
+        );
+        expect(cxCommandOutput.exitCode).toBe(0);
+        expect(cxCommandOutput.payload).toBeDefined();
+    });
+
+    it('ScanIacRealtime with severity threshold filters results', async () => {
+        const wrapper = new CxWrapper(cxScanConfig);
+        const cxCommandOutput: CxCommandOutput = await wrapper.iacRealtimeScanResults(
+            "src/tests/data/Dockerfile",
+            "docker",
+            "",
+            "high"
+        );
+        expect(cxCommandOutput.exitCode).toBe(0);
+        expect(cxCommandOutput.payload).toBeDefined();
+    });
+});
 
 });
 
