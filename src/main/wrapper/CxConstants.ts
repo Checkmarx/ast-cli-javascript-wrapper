@@ -91,6 +91,7 @@ export enum CxConstants {
     STATE_ID = "--state-id",
     COMMENT = "--comment",
     SEVERITY = "--severity",
+    SEVERITY_THRESHOLD = "--severity-threshold",
     REPORT_FORMAT = "--report-format",
     OUTPUT_NAME = "--output-name",
     OUTPUT_PATH = "--output-path",
