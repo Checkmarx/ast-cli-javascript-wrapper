@@ -75,6 +75,8 @@ jobs:
     if: inputs.dev == true
   release:
     name: Release JavaScript Wrapper
+    # Real releases need a cx-maintainers approval and run from main only; dev builds run without an environment.
+    environment: ${{ inputs.dev == false && 'release' || '' }}
     permissions:
       id-token: write # For signing artifacts
       contents: write # For pushing tags and releases
