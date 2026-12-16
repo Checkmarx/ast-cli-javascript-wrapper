@@ -105,6 +105,13 @@ export class CxWrapper {
         return list;
     }
 
+    /** Pushes `flag value` onto `commands` when `value` is non-empty; a no-op otherwise. */
+    private appendFlagIfPresent(commands: string[], flag: string, value?: string): void {
+        if (value) {
+            commands.push(flag, value);
+        }
+    }
+
     async authValidate(): Promise<CxCommandOutput> {
         const commands: string[] = [CxConstants.CMD_AUTH, CxConstants.SUB_CMD_VALIDATE];
         commands.push(...this.initializeCommands(false));
@@ -168,7 +175,8 @@ export class CxWrapper {
    async scanAsca(
     sourceFile: string,
     updateVersion = false,
-    ignoredFilePath?: string
+    ignoredFilePath?: string,
+    severityThreshold?: string
 ): Promise<CxCommandOutput> {
     const commands: string[] = [
         CxConstants.CMD_SCAN,
@@ -181,9 +189,8 @@ export class CxWrapper {
         commands.push(CxConstants.ASCA_UPDATE_VERSION);
     }
 
-    if (ignoredFilePath) {
-        commands.push(CxConstants.IGNORE__FILE_PATH, ignoredFilePath);
-    }
+    this.appendFlagIfPresent(commands, CxConstants.IGNORE__FILE_PATH, ignoredFilePath);
+    this.appendFlagIfPresent(commands, CxConstants.SEVERITY_THRESHOLD, severityThreshold);
 
     commands.push(...this.initializeCommands(false));
 
@@ -191,7 +198,7 @@ export class CxWrapper {
     return await exec.executeCommands(this.config.pathToExecutable, commands, CxConstants.SCAN_ASCA);
 }
 
-    async ossScanResults(sourceFile: string, ignoredFilePath?: string): Promise<CxCommandOutput> {
+    async ossScanResults(sourceFile: string, ignoredFilePath?: string, severityThreshold?: string): Promise<CxCommandOutput> {
     const commands: string[] = [
         CxConstants.CMD_SCAN,
         CxConstants.CMD_OSS,
@@ -199,10 +206,8 @@ export class CxWrapper {
         sourceFile
     ];
 
-    if (ignoredFilePath) {
-        commands.push(CxConstants.IGNORE__FILE_PATH);
-        commands.push(ignoredFilePath);
-    }
+    this.appendFlagIfPresent(commands, CxConstants.IGNORE__FILE_PATH, ignoredFilePath);
+    this.appendFlagIfPresent(commands, CxConstants.SEVERITY_THRESHOLD, severityThreshold);
 
     commands.push(...this.initializeCommands(false));
 
@@ -212,7 +217,8 @@ export class CxWrapper {
 
   async containersRealtimeScanResults(
     sourceFile: string,
-    ignoredFilePath?: string
+    ignoredFilePath?: string,
+    severityThreshold?: string
 ): Promise<CxCommandOutput> {
     const commands: string[] = [
         CxConstants.CMD_SCAN,
@@ -221,10 +227,8 @@ export class CxWrapper {
         sourceFile
     ];
 
-    if (ignoredFilePath) {
-        commands.push(CxConstants.IGNORE__FILE_PATH);
-        commands.push(ignoredFilePath);
-    }
+    this.appendFlagIfPresent(commands, CxConstants.IGNORE__FILE_PATH, ignoredFilePath);
+    this.appendFlagIfPresent(commands, CxConstants.SEVERITY_THRESHOLD, severityThreshold);
 
     commands.push(...this.initializeCommands(false));
 
@@ -235,7 +239,8 @@ export class CxWrapper {
   async iacRealtimeScanResults(
     sourceFile: string,
     engine: string,
-    ignoredFilePath?: string
+    ignoredFilePath?: string,
+    severityThreshold?: string
 ): Promise<CxCommandOutput> {
     const commands: string[] = [
         CxConstants.CMD_SCAN,
@@ -246,10 +251,8 @@ export class CxWrapper {
         engine
     ];
 
-    if (ignoredFilePath) {
-        commands.push(CxConstants.IGNORE__FILE_PATH);
-        commands.push(ignoredFilePath);
-    }
+    this.appendFlagIfPresent(commands, CxConstants.IGNORE__FILE_PATH, ignoredFilePath);
+    this.appendFlagIfPresent(commands, CxConstants.SEVERITY_THRESHOLD, severityThreshold);
 
     commands.push(...this.initializeCommands(false));
 
@@ -257,7 +260,7 @@ export class CxWrapper {
     return await exec.executeCommands(this.config.pathToExecutable, commands, CxConstants.SCAN_IAC);
 }
 
-    async secretsScanResults(sourceFile: string, ignoredFilePath?: string): Promise<CxCommandOutput> {
+    async secretsScanResults(sourceFile: string, ignoredFilePath?: string, severityThreshold?: string): Promise<CxCommandOutput> {
     const commands: string[] = [
         CxConstants.CMD_SCAN,
         CxConstants.CMD_SECRETS,
@@ -265,10 +268,8 @@ export class CxWrapper {
         sourceFile
     ];
 
-    if (ignoredFilePath) {
-        commands.push(CxConstants.IGNORE__FILE_PATH);
-        commands.push(ignoredFilePath);
-    }
+    this.appendFlagIfPresent(commands, CxConstants.IGNORE__FILE_PATH, ignoredFilePath);
+    this.appendFlagIfPresent(commands, CxConstants.SEVERITY_THRESHOLD, severityThreshold);
 
     commands.push(...this.initializeCommands(false));
 
